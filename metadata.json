@@ -1,0 +1,6 @@
+{
+  "name": "FindQuest",
+  "description": "Community Lost & Found platform with interactive Leaflet geolocation maps, smart matching, verified ownership claims, and multi-color prism glassmorphism UI synced with Firebase.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user profile without PII",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "PrivateReportSecret": {
+      "title": "PrivateReportSecret",
+      "description": "Owner-only verification secret for a report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reportId": { "type": "string" },
+        "privateSecret": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reportId", "privateSecret", "createdAt", "updatedAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "Lost or Found community item listing",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "type": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "locationName": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "eventDateMillis": { "type": "integer" },
+        "identifyingCharacteristics": { "type": "string" },
+        "thumbnailBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REUNITED", "FLAGGED", "REMOVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "reporterName", "type", "title", "category", "description",
+        "locationName", "eventDateMillis", "identifyingCharacteristics", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SmartMatch": {
+      "title": "SmartMatch",
+      "description": "Detected similarity match between a Lost and Found report",
+      "type": "object",
+      "properties": {
+        "lostReportId": { "type": "string" },
+        "foundReportId": { "type": "string" },
+        "lostOwnerId": { "type": "string" },
+        "finderUserId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "score": { "type": "integer" },
+        "matchReasons": { "type": "string" },
+        "status": { "type": "string", "enum": ["POTENTIAL", "CONFIRMED", "DISMISSED", "REUNITED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lostReportId", "foundReportId", "lostOwnerId", "finderUserId",
+        "participantUids", "score", "matchReasons", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "OwnershipClaim": {
+      "title": "OwnershipClaim",
+      "description": "Ownership verification claim on a report",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "counterpartReportId": { "type": "string" },
+        "reportOwnerId": { "type": "string" },
+        "claimantId": { "type": "string" },
+        "claimantName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "ownershipProof": { "type": "string" },
+        "additionalVerificationNote": { "type": "string" },
+        "claimantVerificationReply": { "type": "string" },
+        "reviewerNote": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["SUBMITTED", "UNDER_REVIEW", "VERIFICATION_REQUESTED", "APPROVED", "REJECTED", "HANDOVER_CONFIRMED"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId", "reportOwnerId", "claimantId", "claimantName",
+        "participantUids", "ownershipProof", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "In-app notification for a user",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "relatedReportId": { "type": "string" },
+        "relatedClaimId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "type", "title", "message", "read", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable admin audit log entry",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "action", "targetTitle", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile metadata"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII isolated from public reads"
+    },
+    "/users/{userId}/private_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PrivateReportSecret" },
+      "description": "Owner-only verification secrets for reports"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user notifications"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Lost and Found item reports"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/SmartMatch" },
+      "description": "Smart matching results scoped to participantUids"
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/OwnershipClaim" },
+      "description": "Ownership claims scoped to participantUids"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable admin audit log"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup collection"
+    }
+  }
+}
